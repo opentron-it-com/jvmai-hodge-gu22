@@ -1,0 +1,5 @@
+package jvmai.hodge;
+
+public enum ObstructionKind {
+    HODGE_RIEMANN_SIGNATURE, NOT_IN_CYCLE_CLASS_SPAN, INTERSECTION_PAIRING_MISMATCH, NOT_HODGE_TYPE_PP
+}

@@ -1,0 +1,38 @@
+<project xmlns="http://apache.org"
+         xmlns:xsi="http://w3.org"
+         xsi:schemaLocation="http://apache.org http://apache.org">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.opentron.jvmai</groupId>
+    <artifactId>jvmai-hodge</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>JVMAI Hodge Conjecture Finite-Model &amp; Clifford Descent Engine</name>
+    <description>Exact rational cohomology, 4D Hodge-Riemann, Clifford Brauer descent, and Lean 4 certificate generator for generic non-split GU(2,2) Weil-type abelian fourfolds.</description>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <junit.version>5.11.4</junit.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
