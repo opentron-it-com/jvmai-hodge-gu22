@@ -1,0 +1,19 @@
+{
+  "pipeline": "jvmai-hodge-hunt",
+  "scope_disclaimer": "Evidence-and-obstruction search on explicit finite models only; this report neither proves nor disproves the Rational Hodge Conjecture in general.",
+  "variety_id": "weil-4fold-K=Q(sqrt-5)-delta=2-nonnorm",
+  "codim": 2,
+  "verified_algebraic": 3,
+  "obstructed": 0,
+  "candidate": 2,
+  "inconclusive": 0,
+  "findings": [
+    {"target_class_id": "D1*D1", "status": "VERIFIED_ALGEBRAIC", "obstruction_kind": null, "note": "class lies in the Q-span of known subvariety classes"},
+    {"target_class_id": "D1*D2", "status": "VERIFIED_ALGEBRAIC", "obstruction_kind": null, "note": "class lies in the Q-span of known subvariety classes"},
+    {"target_class_id": "D2*D2", "status": "VERIFIED_ALGEBRAIC", "obstruction_kind": null, "note": "class lies in the Q-span of known subvariety classes"},
+    {"target_class_id": "W_im", "status": "CANDIDATE", "obstruction_kind": null, "note": "generator exhausted after 343 candidates without a realization; this is not a proof that the class is non-algebraic"},
+    {"target_class_id": "W_re", "status": "CANDIDATE", "obstruction_kind": null, "note": "generator exhausted after 343 candidates without a realization; this is not a proof that the class is non-algebraic"}
+  ],
+  "threads": 16,
+  "elapsed_seconds": 0.029
+}
