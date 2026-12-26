@@ -2,7 +2,7 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm,booktabs,array,listings,hyperref,geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,listings,hyperref,geometry}
 \geometry{margin=1in}
 
 \lstset{
@@ -67,7 +67,7 @@ All $14$ Lean~4 certificates are organized under a single Lake manifest (\texttt
 \label{tab:jar-manifest}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lllp{2.3cm}@{}}
+\begin{tabularx}{\textwidth}{@{}lXll@{}}
 \toprule
 \textbf{Module / Artifact} & \textbf{Formalized Content / Invariant} & \textbf{Proof Tactic} & \textbf{Scope} \\
 \midrule
@@ -86,7 +86,7 @@ All $14$ Lean~4 certificates are organized under a single Lake manifest (\texttt
 \texttt{NonAbelianPrymD4Q8.lean} & Minimal $Q_8$ ($g=3$), $A_4$ ($g=5$), $D_4$ ($g=12$) & \texttt{by decide} & Chevalley--Weil \\
 \texttt{GushelMukaiSurfaceSpan.lean} & GM surface Gram dets ($4,6,8,10$) \& descent & \texttt{by decide} & $b_4 = 24$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \section{Formal Proof of Lemma L1 (\texttt{KSWeil.lean}) and Gap Reduction (\texttt{GapSkeleton.lean})}
