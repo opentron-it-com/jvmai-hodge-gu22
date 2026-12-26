@@ -1,0 +1,19 @@
+{
+  "groupsAnalyzed": ["D_4", "Q_8", "A_4"],
+  "totalMinimalRealizations": 13,
+  "curves": [
+    {"group": "D_4", "order": 8, "r": 7, "ramification": "2x(ord 2) + 5x(ord 4)", "curveGenus": 12, "irrep": "rho_2", "irrepDimQ": 2, "multHol": 4, "prymDim": 4, "target": "GU(2,2) Fourfold"},
+    {"group": "Q_8", "order": 8, "r": 4, "ramification": "0x(ord 2) + 4x(ord 4)", "curveGenus": 5, "irrep": "H_quat", "irrepDimQ": 4, "multHol": 2, "prymDim": 4, "target": "GU(2,2) Fourfold (Quaternionic End^0 >= H)"},
+    {"group": "Q_8", "order": 8, "r": 4, "ramification": "1x(ord 2) + 3x(ord 4)", "curveGenus": 4, "irrep": "H_quat", "irrepDimQ": 4, "multHol": 2, "prymDim": 4, "target": "GU(2,2) Fourfold (Quaternionic End^0 >= H)"},
+    {"group": "Q_8", "order": 8, "r": 4, "ramification": "2x(ord 2) + 2x(ord 4)", "curveGenus": 3, "irrep": "H_quat", "irrepDimQ": 4, "multHol": 2, "prymDim": 4, "target": "GU(2,2) Fourfold (Quaternionic End^0 >= H)"},
+    {"group": "Q_8", "order": 8, "r": 5, "ramification": "0x(ord 2) + 5x(ord 4)", "curveGenus": 8, "irrep": "H_quat", "irrepDimQ": 4, "multHol": 3, "prymDim": 6, "target": "GU(3,3) Sixfold (Quaternionic)"},
+    {"group": "Q_8", "order": 8, "r": 5, "ramification": "1x(ord 2) + 4x(ord 4)", "curveGenus": 7, "irrep": "H_quat", "irrepDimQ": 4, "multHol": 3, "prymDim": 6, "target": "GU(3,3) Sixfold (Quaternionic)"},
+    {"group": "Q_8", "order": 8, "r": 5, "ramification": "2x(ord 2) + 3x(ord 4)", "curveGenus": 6, "irrep": "H_quat", "irrepDimQ": 4, "multHol": 3, "prymDim": 6, "target": "GU(3,3) Sixfold (Quaternionic)"},
+    {"group": "Q_8", "order": 8, "r": 5, "ramification": "3x(ord 2) + 2x(ord 4)", "curveGenus": 5, "irrep": "H_quat", "irrepDimQ": 4, "multHol": 3, "prymDim": 6, "target": "GU(3,3) Sixfold (Quaternionic)"},
+    {"group": "A_4", "order": 12, "r": 5, "ramification": "0x(ord 2) + 5x(ord 3)", "curveGenus": 9, "irrep": "rho_3", "irrepDimQ": 3, "multHol": 2, "prymDim": 6, "target": "GU(3,3) Sixfold"},
+    {"group": "A_4", "order": 12, "r": 5, "ramification": "1x(ord 2) + 4x(ord 3)", "curveGenus": 8, "irrep": "rho_3", "irrepDimQ": 3, "multHol": 2, "prymDim": 6, "target": "GU(3,3) Sixfold"},
+    {"group": "A_4", "order": 12, "r": 5, "ramification": "2x(ord 2) + 3x(ord 3)", "curveGenus": 7, "irrep": "rho_3", "irrepDimQ": 3, "multHol": 2, "prymDim": 6, "target": "GU(3,3) Sixfold"},
+    {"group": "A_4", "order": 12, "r": 5, "ramification": "3x(ord 2) + 2x(ord 3)", "curveGenus": 6, "irrep": "rho_3", "irrepDimQ": 3, "multHol": 2, "prymDim": 6, "target": "GU(3,3) Sixfold"},
+    {"group": "A_4", "order": 12, "r": 5, "ramification": "4x(ord 2) + 1x(ord 3)", "curveGenus": 5, "irrep": "rho_3", "irrepDimQ": 3, "multHol": 2, "prymDim": 6, "target": "GU(3,3) Sixfold"}
+  ]
+}

@@ -28,7 +28,7 @@ public final class KugaSatakeCorrespondenceBuilder {
 
     public static KugaSatakeModel build(int d, int delta) {
         CliffordDescentAnalyzer.CliffordDescentReport report = CliffordDescentAnalyzer.analyze(d, delta);
-        long[] q = new long[]{2L, -2L, -2L * delta, -2L, -2L * delta, 2L * delta};
+        long[] q = new long[]{2L, -2L, -2L * delta, -2L * delta, -2L * delta, 2L * d * delta};
 
         // Multiply two basis blades maskA, maskB in 0..63 under e_i^2 = q[i], e_i e_j = -e_j e_i
         // Build exact 32 x 32 structure constants for even blades (popcount even)

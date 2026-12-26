@@ -1,0 +1,24 @@
+name = "jvmai_hodge_certificates"
+version = "2.0.0"
+defaultTargets = ["Certificates"]
+
+[[lean_lib]]
+name = "Certificates"
+srcDir = "."
+roots = [
+  "WeilFourfoldD1Delta7",
+  "PrymCycleD3Delta2",
+  "KugaSatakeD1Delta3",
+  "SpinCorrespondenceD1Delta3",
+  "KugaSatakeCycleD1Delta3",
+  "TwistedDescentD1Delta7",
+  "LefschetzLambdaD1Delta3",
+  "StandardConjectures",
+  "HodgeLocusSpecializationD1Delta3",
+  "GapSkeleton",
+  "LemmaL1InvariantRing",
+  "KSWeil",
+  "GU33SixfoldD1Delta3",
+  "NonAbelianPrymD4Q8",
+  "GushelMukaiSurfaceSpan"
+]

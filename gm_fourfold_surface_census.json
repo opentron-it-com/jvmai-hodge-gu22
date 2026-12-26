@@ -1,0 +1,14 @@
+{
+  "varietyFamily": "Gushel-Mukai Fourfolds (Gr(2,5) \cap P^8 \cap Q)",
+  "middleBettiB4": 24,
+  "hodgeNumbers": {"h40": 0, "h31": 1, "h22": 22},
+  "totalArithmeticModels": 6,
+  "models": [
+    {"id": "GM-1_VeryGeneral", "geomHdg2Rank": 2, "rationalHdg2Rank": 2, "cycleField": "Q", "gramDetQ": 4, "spannedOverQ": true, "description": "Very general GM fourfold over Q (spanned by Schubert cycles sigma_{1,1}, sigma_2)"},
+    {"id": "GM-2_RationalTauQuadric", "geomHdg2Rank": 3, "rationalHdg2Rank": 3, "cycleField": "Q", "gramDetQ": 6, "spannedOverQ": true, "description": "GM fourfold containing a rational tau-quadric surface S_tau defined over Q"},
+    {"id": "GM-3_RationalSigmaPlane", "geomHdg2Rank": 3, "rationalHdg2Rank": 3, "cycleField": "Q", "gramDetQ": 8, "spannedOverQ": true, "description": "GM fourfold containing a rational sigma-plane P_sigma defined over Q"},
+    {"id": "GM-4_GaloisConjugateQuadrics", "geomHdg2Rank": 4, "rationalHdg2Rank": 3, "cycleField": "Q(sqrt(d))", "gramDetQ": 8, "spannedOverQ": false, "description": "GM fourfold with Galois-conjugate tau-quadrics split over Q(sqrt(d)); trace T = S_1 + S_2 descends to Q"},
+    {"id": "GM-5_RationalQuinticDelPezzo", "geomHdg2Rank": 3, "rationalHdg2Rank": 3, "cycleField": "Q", "gramDetQ": 10, "spannedOverQ": true, "description": "Rational GM fourfold containing a quintic del Pezzo surface S_{dP5} over Q"},
+    {"id": "GM-6_PfaffianHassettDivisor", "geomHdg2Rank": 4, "rationalHdg2Rank": 4, "cycleField": "Q", "gramDetQ": 11, "spannedOverQ": true, "description": "Pfaffian / Hassett-special GM fourfold spanned over Q by {sigma_{1,1}, sigma_2, S_tau, P_sigma}"}
+  ]
+}

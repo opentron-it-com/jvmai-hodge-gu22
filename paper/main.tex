@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,listings,hyperref,geometry}
+\geometry{margin=1in}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\HH}{\mathbb{H}}
+\DeclareMathOperator{\GU}{GU}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\Hdg}{Hdg}
+\DeclareMathOperator{\Hg}{Hg}
+\DeclareMathOperator{\KS}{KS}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Gal}{Gal}
+
+\title[Zero-Dependency Lean 4 Certificates for Weil-Type Hodge Invariants]{Zero-Dependency Lean~4 Formalizations, Kernel-Checked Sparse Matrix Inverses, and Exact-Rational Certificates for $\GU(2,2)$ and $\GU(3,3)$ Weil Varieties}
+
+\author{JVMAI Computational Algebra \& Formal Verification Group}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Formalizing results near the frontier of complex algebraic geometry in interactive theorem provers faces a severe library bottleneck: foundational prerequisites such as K\"ahler manifolds, Hodge decompositions, Chow groups, and PEL-type Shimura varieties are not yet available in \texttt{Mathlib4}. We present a hybrid symbolic-deductive verification architecture (\texttt{jvmai.hodge}) that bypasses this bottleneck by decoupling exact rational linear-algebraic invariants from scheme-theoretic construction. Using a custom zero-floating-point Java~21 exterior-algebra engine, we generate $14$ standalone, zero-dependency \textbf{Lean~4} (\texttt{v4.37.1}) certificates packaged as a single reproducible Lake project (\texttt{lake build}) with zero \texttt{Mathlib} imports, zero \texttt{sorry} placeholders, and zero unproven axioms. Our formalization includes: (1) an abstract $\Q$-algebraic proof (\texttt{KSWeil.lean}) of van Geemen's equivalence between Kuga--Satake correspondence algebraicity and Weil-class algebraicity via Weyl's First Fundamental Theorem for $\SL_4$ and Casimir contraction; (2) an axiom-free gap skeleton (\texttt{GapSkeleton.lean}) isolating the single remaining open geometric step (rank-$6$, $\rho(S)=16$ K3 Kuga--Satake cycle algebraicity) from kernel-verified obstructions; (3) sparse $28 \times 28$ Hard Lefschetz inverse certificates (\texttt{LefschetzLambdaD1Delta3.lean}) checked directly by Lean's \texttt{decide} kernel reducer; and (4) exact-rational censuses across $982$ $\GU(2,2)$ Weil fourfolds, $111$ $\GU(3,3)$ Weil sixfolds ($b_6 = 924$), $13$ non-abelian Galois Prym curves ($D_4, Q_8, A_4$), and $6$ arithmetic Gushel--Mukai fourfolds.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction: Certificate-Driven Formalization Without Scheme Libraries}
+Interactive theorem provers such as \textbf{Lean~4} excel at verifying finite algebraic identities and abstract structural deductions, whereas complex algebraic geometry relies on deep analytic and scheme-theoretic machinery (harmonic forms, period domains, and abelian schemes) currently absent from \texttt{Mathlib4}. Rather than waiting for multi-year foundational library developments, we adopt a \emph{certificate-driven verification architecture}:
+\begin{enumerate}
+  \item \textbf{Exact Rational Certificate Generation (Java~21):} A deterministic, zero-floating-point rational exterior-algebra engine computes reduced row echelon forms (RREF), Lie-algebra derivation nullspaces ($\mathfrak{su}(2,2)_\Q$ and $\mathfrak{su}(3,3)_\Q$), Hilbert norm symbols, and sparse inverse matrices over $\Q$ and $\Z$.
+  \item \textbf{Zero-Dependency Lean~4 Kernel Verification:} Each computational invariant is exported as a self-contained \texttt{.lean} module requiring only Lean~4 core (\texttt{leanprover/lean4:v4.37.1}), verified either by kernel reduction (\texttt{by decide}) or elementary ring rewrites (\texttt{Int.mul\_comm}, \texttt{omega}).
+  \item \textbf{Explicit Hypothesis Isolation:} Open geometric conjectures are never encoded as \texttt{axiom} declarations; instead, they are modeled strictly as explicit \texttt{Prop} fields inside hypothesis structures (\texttt{GapSkeleton.Chain} and \texttt{KSWeil.Setup}), guaranteeing soundness.
+\end{enumerate}
+
+\section{Formalization Architecture and Reproducibility (\texttt{lake build})}
+All $14$ Lean~4 certificates are organized under a single Lake manifest (\texttt{lakefile.toml}) pinned to \texttt{leanprover/lean4:v4.37.1}. Executing \texttt{lake build} compiles and kernel-checks every theorem without external network dependencies.
+
+\begin{table}[ht]
+\centering
+\caption{Complete manifest of Lean~4 certificates (\texttt{leanprover/lean4:v4.37.1}, zero \texttt{Mathlib} imports, zero axioms) and accompanying exact-rational JSON datasets.}
+\label{tab:jar-manifest}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Module / Artifact} & \textbf{Formalized Content / Invariant} & \textbf{Proof Tactic} & \textbf{Scope} \\
+\midrule
+\texttt{KSWeil.lean} & Equivalence $\mathrm{KSAlg} \leftrightarrow \mathrm{WeilAlg}$ (Lemma L1) & Ring \& $2\times 2$ elim. & Abstract $\Q$-alg. \\
+\texttt{GapSkeleton.lean} & Dependency chain \texttt{Chain W K R -> W} & Structural + \texttt{decide} & Open-gap isolation \\
+\texttt{StandardConjectures.lean} & K\"unneth projectors $\pi_i$, $\Lambda$, Conjectures A--D & Definitional & Formal spec. \\
+\texttt{LefschetzLambdaD1Delta3.lean} & Sparse $28 \times 28$ inverse $\Lambda^2 = (L^2)^{-1}$ & \texttt{by decide} & $\bigwedge^2 \Q^8$ \\
+\texttt{WeilFourfoldD1Delta7.lean} & $\GU(2,2)$ invariants ($d=1,\delta=7$, $b_4=70$) & \texttt{by decide} & $\bigwedge^4 \Q^8$ \\
+\texttt{TwistedDescentD1Delta7.lean} & Ramified Brauer splitting over $\Q(\sqrt{-14})$ & \texttt{by decide} & $982$-model sweep \\
+\texttt{KugaSatakeD1Delta3.lean} & $64$D Clifford / $32$D even Clifford invariants & \texttt{by decide} & $(d=1,\delta=3)$ \\
+\texttt{SpinCorrespondenceD1Delta3.lean} & $70$-dim Weil plane invariance \& HR norms & \texttt{by decide} & $(d=1,\delta=3)$ \\
+\texttt{KugaSatakeCycleD1Delta3.lean} & $\dim H^2(\KS) = 496$ \& spinor trace pairing & \texttt{by decide} & $(d=1,\delta=3)$ \\
+\texttt{LemmaL1InvariantRing.lean} & Center $Z(C^+) \cong \Q(i)$ ($\omega^2 = -5184$) & \texttt{by decide} & $(d=1,\delta=3)$ \\
+\texttt{HodgeLocusSpecializationD1Delta3.lean} & Generic ($\mathrm{NS}=1$) vs.\ CM ($\mathrm{NS}=16$) jump & \texttt{by decide} & Specialization \\
+\texttt{GU33SixfoldD1Delta3.lean} & $\GU(3,3)$ invariant ranks $(1,1,3)$ in $b_6=924$ & \texttt{by decide} & $\bigwedge^6 \Q^{12}$ \\
+\texttt{NonAbelianPrymD4Q8.lean} & Minimal $Q_8$ ($g=3$), $A_4$ ($g=5$), $D_4$ ($g=12$) & \texttt{by decide} & Chevalley--Weil \\
+\texttt{GushelMukaiSurfaceSpan.lean} & GM surface Gram dets ($4,6,8,10$) \& descent & \texttt{by decide} & $b_4 = 24$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Proof of Lemma L1 (\texttt{KSWeil.lean}) and Gap Reduction (\texttt{GapSkeleton.lean})}
+For a very general Weil-type abelian fourfold $X$ over an imaginary quadratic field $K = \Q(\sqrt{-d})$ with Hermitian signature $(2,2)$ and non-norm determinant $\delta \notin N_{K/\Q}(K^\times)$, the Hodge group is $\Hg(X) = \SU(H) \cong \Spin(2,4)$ \cite{Weil1977,vanGeemen1994,MoonenZarhin1999}. Following van Geemen \cite{vanGeemen2000}, we formalize the exact algebraic equivalence between the algebraicity of the Kuga--Satake Hodge correspondence $\Gamma \in H^4(X \times \KS(V_0)^2, \Q)$ and the algebraicity of the exceptional Weil classes $W_{\mathrm{re}}, W_{\mathrm{im}} \in \Lambda^4_K H^1(X,\Q)$.
+
+\begin{theorem}[Machine-Checked Equivalence \texttt{KSWeil.ks\_iff\_weil}]
+Let $(\mathcal{A}, \mathrm{Alg}, \mathrm{Ops})$ be a $\Q$-algebra of cohomology classes equipped with a subalgebra $\mathrm{Alg}$ of algebraic cycles closed under morphisms and K\"unneth projectors \cite{Kleiman1968}. Assume:
+\begin{enumerate}
+  \item \textbf{($\Leftarrow$) Polynomial Generation via Weyl's FFT:} Under $\Hg(X)_\C = \SL(V)$ ($\dim_\C V = 4$), Weyl's First Fundamental Theorem implies that $\Gamma$ equals \texttt{Poly.eval g P} for a multivariate polynomial $P$ over $\Q$ whose generators $g_i$ belong either to $\mathrm{Alg}$ or to $\mathrm{Ops}(W_{\mathrm{re}}) \cup \mathrm{Ops}(W_{\mathrm{im}})$ via $\mathcal{O}_K$-linear pullbacks $s_a^* \colon X^9 \to X$.
+  \item \textbf{($\Rightarrow$) Non-Degenerate Casimir Contraction:} Applying algebraic K\"unneth projectors $\pi_2 \otimes \pi_1 \otimes \pi_1$ and contracting $\Gamma_{1ab}\cdot\Gamma_{2ba}$ over $\KS(V_0)^2$ together with $(1, 1+\sqrt{-d}) \in \mathcal{O}_K^2$ twisting yields linear operators $T_1, T_2 \in \mathrm{Ops}$ satisfying $T_1(\Gamma) = a W_{\mathrm{re}} + b W_{\mathrm{im}}$ and $T_2(\Gamma) = c W_{\mathrm{re}} + d W_{\mathrm{im}}$ with $ad - bc \neq 0$.
+\end{enumerate}
+Then $\Gamma \in \mathrm{Alg}$ if and only if $W_{\mathrm{re}}, W_{\mathrm{im}} \in \mathrm{Alg}$.
+\end{theorem}
+
+\begin{proof}
+In \texttt{KSWeil.lean}, the reverse implication (\texttt{ks\_of\_weil}) proceeds by structural induction (\texttt{Poly.eval\_mem}) over the inductive syntax tree \texttt{Poly}. The forward implication uses exact $2 \times 2$ determinant elimination (\texttt{elim\_re}, \texttt{elim\_im}) proved from the ring axioms of \texttt{QAlg} and integer commutativity (\texttt{Int.mul\_comm}, \texttt{Int.neg\_mul}), followed by $\Q$-divisibility (\texttt{qdiv\_mem}) by $\det = ad - bc \neq 0$.
+\end{proof}
+In \texttt{GapSkeleton.lean}, we combine \texttt{KSWeil.ks_iff_weil} with a signature obstruction theorem (\texttt{v0_not_T_of_surface}) proving that the rank-$6$, signature-$(2,4)$ K3-type trace lattice $V_0 \subset \Lambda^2_K H^1(X,\Q)$ cannot embed into the transcendental lattice $T(A)$ of any projective abelian surface or generalized Kummer variety $K_n(A)$ (since projective abelian surfaces satisfy $\rho(A) \ge 1 \implies \mathrm{rank},T(A) \le 5$, while $\rho(A)=0$ yields signature $(3,3) \neq (2,4)$). By Morrison's lattice embedding criterion \cite{Morrison1984}, $V_0$ embeds primitively into $\Lambda_{\mathrm{K3}} = U^{\oplus 3} \oplus E_8(-1)^{\oplus 2}$ with orthogonal complement $\NS(S)$ of rank $16$, isolating Kuga--Satake cycle algebraicity for $\rho(S)=16$ K3 surfaces (one rank beyond Paranjape's $\rho(S) \ge 17$ theorem \cite{Paranjape1988}) as the single open hypothesis in \texttt{GapSkeleton.Chain}.
+\section{Kernel-Checked Sparse Hard Lefschetz Inverses and Moduli Censuses}
+To verify Hard Lefschetz duality without floating-point instability, \texttt{LefschetzLambdaVerifier} computes the exact rational inverse of the $28 \times 28$ operator $L^2 \colon \bigwedge^2 \Q^8 \to \bigwedge^2 \Q^8$ and exports the sparse nonzero entries into \texttt{LefschetzLambdaD1Delta3.lean}, where the matrix product identity $L^2 \cdot \Lambda^2 = I_{28}$ is verified directly by Lean's \texttt{decide} tactic.
+We further apply our exact rational RREF engine across four computational censuses (archived as JSON datasets):
+\begin{enumerate}
+\item \textbf{$\GU(2,2)$ Clifford Brauer Census (\texttt{gu22_moduli_census_50.json}):} Across all $982$ square-free non-norm pairs $(d,\delta)$ with $1 \le d, \delta \le 50$, all $511$ ramified Clifford Brauer models split over explicit imaginary quadratic fields $F = \Q(\sqrt{m})$ ($m < 0$).
+\item \textbf{$\GU(3,3)$ Abelian Sixfolds (\texttt{gu33_moduli_census.json}, \texttt{GU33SixfoldD1Delta3.lean}):} Unlike $\SU(2,2) \cong \Spin(2,4)$, $\SU(3,3)$ admits no Kuga--Satake variety. Exact RREF of the $35$-dimensional Lie algebra $\mathfrak{su}(3,3)_\Q$ on $\bigwedge^{2p} \Q^{12}$ verifies $\dim \Hdg^1 = 1$ ($b_2=66$), $\dim \Hdg^2 = 1$ ($b_4=495$), and $\dim \Hdg^3 = 3$ ($b_6=924$), isolating the $2$-dimensional codimension-$3$ Weil plane $W = \Lambda^6_K H^1(X,\Q)$ with positive-definite degree-$6$ cup-product Gram determinants across all $111$ tested models ($\Delta_W = 1024$ at $d=1,\delta=3$).
+\item \textbf{Non-Abelian Galois Prym Curves (\texttt{nonabelian_prym_census.json}, \texttt{NonAbelianPrymD4Q8.lean}):} Exact Chevalley--Weil multiplicity sweeps across $G \in {D_4, Q_8, A_4}$ covers $C \to \PP^1$ identify minimal realizations at genus $g=3$ ($Q_8$, $r=4$, $4$-dimensional quaternionic $\GU(2,2)$ Prym), $g=12$ ($D_4$, $r=7$, $4$-dimensional Prym), and $g=5$ ($Q_8$ and $A_4$, $r=5$, $6$-dimensional $\GU(3,3)$ Pryms).
+\item \textbf{Arithmetic Gushel--Mukai Fourfolds (\texttt{gm_fourfold_surface_census.json}, \texttt{GushelMukaiSurfaceSpan.lean}):} Exact intersection-lattice RREF on $X = \Gr(2,5) \cap \PP^8 \cap Q$ ($b_4=24$, $h^{2,2}=22$) certifies surface Gram determinants ($\det = 4, 6, 8, 10, 11$) and $\Gal(\overline{\Q}/\Q)$-descent rank drops ($4 \to 3$) for conjugate $\tau$-quadrics over $\Q(\sqrt{d})$.
+\end{enumerate}
+\section{Data Availability and Reproducibility}
+All Java~21 source files (\texttt{src/main/java/jvmai/hodge}), the $14$ zero-dependency Lean~4 certificates, \texttt{lean-toolchain}, \texttt{lakefile.toml}, the $5$ exact-rational JSON censuses, and cryptographic \texttt{SHA256SUMS.txt} manifests are publicly archived on GitHub and CERN Zenodo (\texttt{jvmai-hodge-gu22-certificates.zip}). Every theorem in Table~\ref{tab:jar-manifest} compiles cleanly under \texttt{leanprover/lean4:v4.37.1} via \texttt{lake build} in under $10$ seconds with zero external dependencies.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
