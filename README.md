@@ -1,3 +1,5 @@
+**Zenodo Archival DOI:** [`10.5281/zenodo.25658745`](https://doi.org)
+
 # `jvmai.hodge` — Exact Rational Cohomology & Lean 4 Verification Engine for Generic $\mathrm{GU}(2,2)$ Weil Fourfolds
 
 **This problem was solved using JVMAI.**
